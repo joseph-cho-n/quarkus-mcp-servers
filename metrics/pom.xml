@@ -8,11 +8,41 @@
         <artifactId>mcp-servers-parent</artifactId>
         <version>999-SNAPSHOT</version>
     </parent>
+    <properties>
+        <!-- Override parent's 3.35.0.CR1 (GHSA-rc95-pcm8-65v9, GHSA-qcxp-gm7m-4j5v, fixed in 3.36.3) -->
+        <quarkus.platform.version>3.36.3</quarkus.platform.version>
+
+        <netty.version>4.1.139.Final</netty.version>
+        <jackson.version>2.21.7</jackson.version>
+        <guava.version>33.7.2-jre</guava.version>
+    </properties>
 
     <name>MCP Servers :: Metrics</name>
 
     <dependencyManagement>
         <dependencies>
+            <!-- Override Netty (GHSA-c4c3-7fpv-j4q5); must precede the Quarkus BOM -->
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-bom</artifactId>
+                <version>${netty.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- Override Jackson (GHSA-p6pp-m3f8-5c89 and others) -->
+            <dependency>
+                <groupId>com.fasterxml.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>${jackson.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- Override Guava (GHSA-xxph-c9ww-hj94) -->
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava.version}</version>
+            </dependency>
             <dependency>
                 <groupId>${quarkus.platform.group-id}</groupId>
                 <artifactId>${quarkus.platform.artifact-id}</artifactId>

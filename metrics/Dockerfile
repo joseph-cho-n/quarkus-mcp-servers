@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/ubi8/openjdk-17-runtime:1.20
+FROM registry.access.redhat.com/ubi8/openjdk-17-runtime:1.23
 
 ENV LANGUAGE='en_US:en'
 
